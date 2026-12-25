@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "by": "Heather_Princess",
+  "page": "HeatherPrincess/FF12-Ivalice-Item-Tracker",
+  "form": "https://docs.google.com/forms/d/e/1FAIpQLSfgFHAADH0F7MlWq3UjROPWNBt3SrOp3GUiT546Lj7eYvKqPw/viewform?usp=pp_url&entry.1175299882={info}",
+  "notes": [
+    { "version": "1.0", "new": {
+      "Map": ["Shows Treasures, Enemies, Merchants and Crystals in every Area", "Shows the way to any place you choose"],
+      "Tracking": ["Marks Items, Treasures, Bosses and Quests by itself while you play"],
+      "Hints": ["Keeps every Hint a Moogle told you"],
+      "Shops": ["Remembers what the Merchants sell"],
+      "Stream Overlay": ["Shows your Progress and Latest Loot on your stream"],
+      "Randomizers": ["Made for the Open World Randomizer", "Works with other Randomizers and the original game too"]
+    } }
+  ],
+  "links": [
+    { "on": "Twitch", "name": "Heather_Princess", "url": "https://www.twitch.tv/Heather_Princess" },
+    { "on": "Discord", "name": "Heather's Hidden Castle", "url": "https://discord.com/invite/p2rqmtQQ9x" },
+    { "on": "YouTube", "name": "Heather_Princess", "url": "https://www.youtube.com/@Heather_Princess" },
+    { "on": "Twitter (X)", "name": "Heather_IX", "url": "https://twitter.com/Heather_IX" },
+    { "on": "Nexus Mods", "name": "HeatherPrincess", "url": "https://www.nexusmods.com/profile/HeatherPrincess/mods" },
+    { "on": "Steam Group", "name": "Heather's Hidden Castle", "url": "https://steamcommunity.com/groups/HeathersHiddenCastle" }
+  ]
+}

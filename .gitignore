@@ -1,0 +1,12 @@
+# the player's own progress, and the pictures made from their game
+my-progress/
+app/web/img/*.png
+!app/web/img/nexus.png
+
+# made by tools/pack.py and Python
+release/
+__pycache__/
+
+# not part of this project
+Dual Wield Rework/
+Start Ivalice Companion.cmd

@@ -1,0 +1,43 @@
+FF12 Ivalice Item Tracker {version}
+by Heather_Princess
+
+A map, checklist and item guide for Final Fantasy XII: The Zodiac Age.
+Made for the Open World Randomizer. It also works with other randomizers and the original game.
+
+
+START
+
+1. Extract the whole zip into a folder of its own, for example in your Documents. Do not put it into the game's folder.
+2. Double-click "FF12 Ivalice Item Tracker.exe".
+3. Start the game before or after, in any order.
+
+Windows may say "Windows protected your PC", because the app is not signed. Click "More info", then "Run anyway".
+
+The app only reads the running game. It never changes the game, its files or your saves.
+You can minimize it while you play. When you close its window, the app ends a few seconds later. Nothing keeps running in the background.
+
+
+UPDATE
+
+Close the app, then extract the new zip over the old folder and replace the files.
+Do not delete the old folder. Your progress is in its folder "my-progress", which is not part of the zip, so it stays.
+
+
+REMOVE
+
+Delete the folder. Nothing was installed anywhere else.
+If you want to keep your progress, keep the folder "my-progress".
+
+
+STREAM OVERLAY
+
+Add a Browser Source in OBS with this address while the app is open:
+http://127.0.0.1:8712/overlay
+
+
+HELP
+
+The guide, the newest version and a place for questions and bugs:
+{page}
+
+This is a fan project. It is not made or supported by Square Enix.

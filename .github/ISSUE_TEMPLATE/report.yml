@@ -1,0 +1,16 @@
+name: Report
+description: Send a suggestion or a bug report.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Write down the details here.
+      description: You can add screenshots here.
+    validations:
+      required: true
+  - type: textarea
+    id: info
+    attributes:
+      label: Paste the Quick Info in the Report menu here.
+      description: It is already filled in if you came from the app. Otherwise copy it from Options > Report.
+      render: text

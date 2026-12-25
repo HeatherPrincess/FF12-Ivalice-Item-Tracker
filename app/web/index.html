@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="%TOKEN%">
+<title>FF12 Ivalice Item Tracker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2l5 9 9 5-9 5-5 9-5-9-9-5 9-5z' fill='%23d9b36c'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <nav class="tabs" aria-label="Views">
+    <button data-view="map">Map</button>
+    <button data-view="progress">Progress</button>
+    <button data-view="items">Items</button>
+    <button data-view="shops">Shops</button>
+    <button data-view="hints" hidden>Hints</button>
+    <button data-view="boards">Licenses</button>
+    <button data-view="loot"><span class="long">Action&nbsp;</span>Log</button>
+  </nav>
+  <div id="find">
+    <input id="search" type="search" placeholder="Search items, places, hunts" autocomplete="off" spellcheck="false" aria-label="Search">
+    <div id="results" hidden></div>
+  </div>
+  <div class="right">
+    <nav class="tabs" aria-label="More views">
+      <button data-view="foes">Enemies</button>
+      <button data-view="luck">RNG</button>
+      <button data-view="left">Left Behind</button>
+    </nav>
+    <button id="live" title="Connection to the game"></button>
+    <button id="options">Options</button>
+  </div>
+</header>
+<button id="info-top" class="info" title="Click to change it" hidden></button>
+<main>
+  <section id="map-view">
+    <canvas id="map" tabindex="0" aria-label="Map of Ivalice"></canvas>
+    <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="home" aria-label="Show all of Ivalice">All</button></div>
+    <div id="corner">
+      <div id="windows"><section id="latest" aria-label="Latest loot" hidden></section><section id="hoard" aria-label="Treasure loot" hidden></section></div>
+      <div id="filters" role="group" aria-label="Show on the map"></div>
+    </div>
+    <aside id="side" aria-live="polite" hidden></aside>
+    <div id="trip" role="status" hidden></div>
+    <div id="tip" hidden></div>
+  </section>
+  <section id="progress-view" class="list-view" hidden>
+    <nav class="cats" aria-label="Kinds of things to do"></nav>
+    <div class="list-side"><div class="list-head"></div><ul class="list"></ul></div>
+  </section>
+  <section id="item-view" class="list-view" hidden>
+    <nav id="cats" class="cats" aria-label="Item kinds"></nav>
+    <div class="list-side">
+      <div id="list-head" class="list-head"></div>
+      <ul id="list" class="list"></ul>
+    </div>
+  </section>
+  <section id="board-view" class="list-view" hidden>
+    <nav class="cats" aria-label="License boards"></nav>
+    <div class="list-side"><div class="list-head"></div><div class="board-pane" tabindex="0" aria-label="License board"></div></div>
+  </section>
+  <section id="loot-view" class="list-view" hidden>
+    <nav class="cats" aria-label="Kinds of items"></nav>
+    <div class="list-side"><div class="list-head"></div><ul class="list"></ul></div>
+    <nav class="cats" aria-label="Kinds of entries" hidden></nav>
+    <div class="list-side" hidden><div class="list-head"></div><ul class="list"></ul></div>
+  </section>
+  <section id="shop-view" class="list-view" hidden>
+    <nav class="cats" aria-label="Zones"></nav>
+    <div class="list-side"><div class="list-head"></div><ul class="list"></ul></div>
+  </section>
+  <section id="foe-view" class="list-view" hidden>
+    <nav class="cats" aria-label="Places"></nav>
+    <div class="list-side"><div class="list-head"></div><ul class="list"></ul></div>
+  </section>
+  <section id="boss-view" class="list-view" hidden>
+    <nav class="cats" aria-label="Kinds of bosses"></nav>
+    <div class="list-side"><div class="list-head"></div><ul class="list"></ul></div>
+  </section>
+  <section id="left-view" class="list-view" hidden>
+    <nav class="cats" aria-label="What kept you from it"></nav>
+    <div class="list-side"><div class="list-head"></div><ul class="list"></ul></div>
+  </section>
+  <section id="luck-view" class="list-view" hidden>
+    <nav class="cats" aria-label="About the random numbers"></nav>
+    <div class="list-side"><div class="list-head"></div><ul class="list"></ul></div>
+  </section>
+  <section id="hint-view" class="list-view" hidden>
+    <nav class="cats" aria-label="Places"></nav>
+    <div class="list-side"><div class="list-head"></div><ul class="list"></ul></div>
+  </section>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<footer id="foot"><span id="help"></span><button id="info-bottom" class="info" title="Click to change it" hidden></button></footer>
+<div id="menu" hidden></div>
+<dialog id="dialog"></dialog>
+<script type="module" src="here.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

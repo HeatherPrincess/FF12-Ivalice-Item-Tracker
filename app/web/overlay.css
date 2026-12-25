@@ -1,0 +1,76 @@
+/* A transparent page for OBS, as big as the whole picture: 1rem is 10 pixels of a 1920 x 1080 picture.
+   The game keeps its own display between 42 and 1028 of 1080, also in menus and cutscenes, so the bar below 1036 covers nothing. */
+:root { font-size: min(calc(100vw / 192), calc(100vh / 108)); --g: 1; --gx: 0rem; --gw: 192rem; --gold: #ecca7e; --dim: #cfd8d2; --body: Candara, Optima, "Segoe UI", sans-serif; --title: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; }
+/* the game in the picture: how small it is, where it begins and how wide it is. Next to columns it is smaller */
+.beside { --g: .8125; --gw: 156rem; } .beside.left { --gx: 36rem; } .beside.both { --g: .625; --gx: 36rem; --gw: 120rem; }
+* { box-sizing: border-box; margin: 0; }
+[hidden], .away { display: none !important; }
+.leaving { opacity: 0; transition: opacity .7s; } .coming { animation: appear .7s; } @keyframes appear { from { opacity: 0; } }
+html { background: transparent; overflow: hidden; height: 100%; }
+body { position: relative; width: 192rem; height: 108rem; margin: 0 auto; overflow: hidden; font: 600 2rem/1.3 var(--body); font-variant-numeric: lining-nums; color: #f4f2e6; text-shadow: 0 .1rem .3rem #000, 0 0 .2rem #000; }
+main { position: absolute; overflow: hidden; --right: calc(192rem - var(--gx) - var(--gw)); }
+ul { list-style: none; padding: 0; } em { font-style: normal; } h2 { font: 600 1.7rem/1.2 var(--body); color: var(--gold); }
+.ico { zoom: var(--scale, 1); display: inline-block; flex: none; background: url(img/licenses.png) no-repeat; } .ico.small { background-image: url(img/icons.png); }
+.steps li { display: flex; align-items: center; gap: .7rem; white-space: nowrap; } .steps em { color: var(--gold); }
+.steps i { width: 1.3rem; height: 1.3rem; flex: none; border: .2rem solid var(--gold); transform: rotate(45deg) scale(.8); } .steps .ok i { background: var(--gold); } .steps li:not(.ok) { color: var(--dim); } .ready { color: var(--gold); }
+.info { color: #f4f2e6; } .info small { color: var(--gold); font-size: .8em; } .bar .info { display: flex; align-items: center; gap: .8em; white-space: nowrap; font-size: var(--info, 2.9rem); line-height: 1; } .bar .info small { font-size: .84em; margin-right: .1em; }
+.tally small { color: var(--dim); font-size: .8em; } .tally div { white-space: nowrap; }
+:is(.recent, .seen) li { display: flex; align-items: center; gap: .9rem; white-space: nowrap; } :is(.recent, .seen) em { color: var(--gold); } .goal { font-weight: 700; } .counts h2 em { color: #f4f2e6; margin-left: .5rem; }
+/* what the things do: numbers, then pictures with the letter of their column */
+.brief { display: flex; align-items: center; gap: .9rem; font-size: 1.7rem; line-height: 1.2; color: var(--dim); } .num { color: #f4f2e6; } .num small { font-size: .72em; color: var(--dim); margin-right: .4rem; } :is(.short, .slim) .brief { display: none; }
+.fx-pic { zoom: var(--scale, 1); display: inline-block; flex: none; background: url(img/effects.png) no-repeat; } .mk { position: relative; display: inline-flex; align-items: center; margin-right: .7rem; } .mk sup { position: absolute; right: -1rem; top: -.5rem; padding: 0 .3rem; border-radius: .3rem; background: #101716; color: var(--c); font: 700 1.2rem/1.35rem "Segoe UI", sans-serif; text-shadow: none; }
+.m-elem, .m-hit, .m-boost { --c: #ffd98a; } .m-absorb, .m-immune, .m-half { --c: #97f0b4; } .m-weak { --c: #ff9d88; } .m-auto { --c: #a9d6ff; } .aug { color: #f3dca4; }
+.p-hp { color: #8fe3a4; } .p-mp { color: #8fbfff; } .p-str { color: #ff9f86; } .p-mag { color: #cbb0ff; } .p-vit { color: #eec884; } .p-spd { color: #8ff0dc; }
+:is(.recent, .seen) .new { animation: arrive 1.1s cubic-bezier(.2, .8, .2, 1); }
+@keyframes arrive { from { transform: translateX(-4rem); opacity: 0; color: var(--gold); } 60% { color: var(--gold); } }
+.keys li { font-size: .85em; line-height: 1.25; padding: .1rem .9rem .2rem; background: rgba(236, 202, 126, .17); border-radius: .3rem; white-space: nowrap; } .keys .more { background: none; color: var(--gold); padding-inline: .2rem; }
+
+.chests p { white-space: nowrap; } .chests b { color: var(--gold); } .box { display: inline-block; width: 2.6rem; height: 2.6rem; margin-right: .8rem; vertical-align: -.6rem; border: .15rem solid #8fd3a0; border-radius: .4rem; background: #24382b url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M3 10.5 6 5h12l3 5.5V19H3z" fill="%23f1e6c4"/%3E%3Cpath d="M3 10.7h18" stroke="%231b1510" stroke-width="1.6"/%3E%3Crect x="10" y="8.8" width="4" height="4.6" rx=".6" fill="%23c8963c" stroke="%231b1510"/%3E%3C/svg%3E') center / 2rem no-repeat; }
+
+/* a thin bar along the edge */
+.bar h2 span:nth-child(1):not(:last-child), :is(.panel, .column) h2 span:nth-child(2) { display: none; }
+main.bar { left: var(--gx); right: var(--right); height: 4.2rem; display: flex; align-items: center; gap: 2.2rem; background: rgba(12, 18, 18, .88); padding: 0 1.6rem; } main.bar.bottom { bottom: 0; border-top: .1rem solid rgba(236, 202, 126, .55); } main.bar.top { top: 0; height: 4rem; border-bottom: .1rem solid rgba(236, 202, 126, .55); } .both main.bar.top { height: 3.4rem; }
+main.bar[data-flow=right] { flex-direction: row-reverse; } main.bar[data-flow=middle] { justify-content: center; }
+.bar section { display: flex; align-items: center; gap: 1.4rem; flex: none; } .bar section:not(.first)::before { content: ""; width: .1rem; height: 2.2rem; background: rgba(236, 202, 126, .45); margin-right: .8rem; } .bar[data-flow=right] .info { flex-direction: row-reverse; } .bar[data-flow=right] .info::before { order: 1; }
+.bar .place { gap: .9rem; } .bar .place b { font: 700 2.1rem/1 var(--title); } .bar .place span { color: var(--dim); font-size: 1.8rem; }
+.bar ul { display: flex; align-items: center; gap: 1.8rem; } .bar .keys ul { gap: .6rem; } .bar :is(.recent, .seen) li:nth-child(n + 2) { opacity: .75; } .bar :is(.recent, .seen) li { gap: .5rem; } .bar :is(.recent, .seen) li > div { display: flex; align-items: center; gap: .9rem; } .bar .goal { font-size: 2.1rem; } .bar :is(.recent, .seen) .ico { zoom: calc(var(--scale, 1) * .85); }
+.bar .tally { display: flex; gap: 2rem; } .bar .tally span { color: var(--dim); margin-left: .6rem; font-size: 1.8rem; }
+
+.plain main.bar { border: 0; }
+
+/* a panel over the game, between the texts at the top and the menus at the bottom */
+main.panel { width: 42rem; display: flex; flex-direction: column; gap: .5rem; transition: opacity .5s .6s; } :is(main.panel, main.column)[data-flow=up] { flex-direction: column-reverse; }
+main.panel.right { right: var(--right); top: calc(36rem * var(--g)); height: calc(50rem * var(--g)); } main.panel.left { left: var(--gx); top: calc(28.5rem * var(--g)); height: calc(39rem * var(--g)); }
+/* The goods of a shop stand where all of its menus leave room, and nothing else over the game is there. They keep that place and size after the shop, until their time is over */
+:is(.shopping main.panel, .after main.panel.left):not(.goods) { opacity: 0; transition: opacity .3s; }
+main.panel.goods { left: var(--gx); top: calc(33rem * var(--g)); width: calc(64rem * var(--g)); height: calc(45rem * var(--g)); }
+.goods section { font-size: 2.3rem; } .goods .brief { font-size: 1.95rem; } .goods h2 { font-size: 2.3rem; } .goods .ico { margin-right: .3rem; }
+.goods .flat li { min-height: 3.1rem; } .goods .flat li > div { display: flex; align-items: center; gap: 1.6rem; } .goods .flat .name { flex: none; } .goods .flat .brief { font-size: .85em; } .goods .flat .ico { zoom: calc(var(--scale, 1) * .85); } .goods .small { font-size: 2rem; } .goods .flat.small li { min-height: 2.85rem; }
+.cost { margin-left: .8rem; font-size: .8em; } .bar .cost { display: none; } .page { margin-left: 1.2rem; font-size: .85em; color: var(--dim); }
+/* in the middle: at the top between the texts and the map, at the bottom between the battle menu and the party. Each keeps to its edge */
+main.panel.top { left: calc(var(--gx) + 84rem * var(--g)); width: calc(67rem * var(--g)); top: max(4.6rem, calc(5rem * var(--g))); height: calc(26rem * var(--g)); } main.panel.top[data-flow=up], main.panel.bottom[data-flow=down] { justify-content: flex-end; }
+main.panel.bottom { left: calc(var(--gx) + 57.5rem * var(--g)); width: calc(45rem * var(--g)); top: calc(70rem * var(--g)); height: calc(32.8rem * var(--g)); }
+.panel section { flex: none; padding: .4rem 5rem .5rem 1.6rem; background: linear-gradient(90deg, rgba(14, 20, 20, .86), rgba(14, 20, 20, .74) 65%, rgba(14, 20, 20, 0)); border-left: .3rem solid var(--gold); }
+.panel.right section { background: linear-gradient(270deg, rgba(14, 20, 20, .86), rgba(14, 20, 20, .74) 65%, rgba(14, 20, 20, 0)); border-left: 0; border-right: .3rem solid var(--gold); padding: .4rem 1.6rem .5rem 5rem; text-align: right; }
+.panel:is(.top, .bottom) section { padding: .4rem 3rem .5rem; border: 0; text-align: center; background: linear-gradient(90deg, rgba(14, 20, 20, 0), rgba(14, 20, 20, .82) 16%, rgba(14, 20, 20, .82) 84%, rgba(14, 20, 20, 0)); }
+.panel:is(.top, .bottom) :is(.steps, .steps li, .keys ul, .tally) { justify-content: center; } .panel:is(.top, .bottom) :is(.recent, .seen) ul { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; } /* the pictures stay in one line */
+:is(.panel, .column) :is(.recent, .seen) li > div { min-width: 0; } :is(.panel, .column) .name { display: block; overflow: hidden; text-overflow: ellipsis; } :is(.panel, .column) .brief { width: max-content; } .panel.right .brief { margin-left: auto; }
+.panel.right .brief { justify-content: flex-end; } .panel.right :is(.steps li, .recent li, .seen li) { justify-content: flex-end; } .panel.right :is(.steps i, .recent .ico, .seen .ico) { order: 1; } .panel.right :is(.keys ul, .tally) { justify-content: flex-end; }
+
+.panel .steps { display: flex; flex-wrap: wrap; column-gap: 1.8rem; } .panel.right .steps { justify-content: flex-end; }
+
+/* a column next to a smaller game: 1560 x 878 of 1920 x 1080 */
+main.column { top: 0; bottom: 0; width: 36rem; display: flex; flex-direction: column; background: linear-gradient(#1b2726, #0f1616); } main.column.right { right: 0; border-left: .2rem solid var(--gold); } main.column.left { left: 0; border-right: .2rem solid var(--gold); } main.column[data-flow=up] { background: linear-gradient(#0f1616, #1b2726); }
+.column section { flex: none; padding: 1.6rem 2rem; } .column section:not(.first) { border-top: .1rem solid rgba(236, 202, 126, .3); } .column h2 { font-size: 2rem; } main.column { font-size: 2.2rem; }
+
+:is(.panel, .column) .place b { display: block; font: 700 2.4rem/1.15 var(--title); } :is(.panel, .column) .place span { font-size: 2rem; color: var(--dim); }
+:is(.panel, .column) h2 { margin-bottom: .4rem; } .panel h2 { font-size: 1.9rem; margin-bottom: .1rem; } :is(.panel, .column) .tally { display: flex; flex-wrap: wrap; gap: .2rem 2.4rem; } :is(.panel, .column) .steps + .tally, :is(.panel, .column) .ready + .tally { margin-top: .8rem; }
+:is(.panel, .column) .tally b { font-size: 2.6rem; } :is(.panel, .column) .tally span { display: block; font-size: 1.6rem; color: var(--dim); margin-top: -.4rem; }
+:is(.panel, .column) :is(.recent, .seen) li { min-height: 3.5rem; } :is(.panel, .column) .goal { font: 700 2.2rem/1.15 var(--title); } :is(.panel, .column) .keys ul { display: flex; flex-wrap: wrap; gap: .5rem .6rem; }
+
+/* the preview shows where the game has its own texts and menus */
+.preview { background: repeating-conic-gradient(#6f7f78 0 25%, #5c6b65 0 50%) 0 0 / 4rem 4rem; }
+.ghost { display: none; } .preview:not(.shopping) .ghost:not(.shop), .preview.shopping .ghost.shop { display: block; position: absolute; left: var(--gx); top: 0; width: 192rem; height: 108rem; transform-origin: 0 0; transform: scale(var(--g)); } .beside.preview .ghost { outline: .3rem dashed #f4f2e6; }
+.none { color: var(--dim); font-size: 1.7rem; white-space: nowrap; } .bar .none { display: none; } .preview section.marked { background: rgba(214, 170, 74, .72); }
+.ghost i { position: absolute; font: 600 2.2rem/1.2 var(--body); color: #f4f2e6; background: rgba(38, 66, 110, .6); border-radius: .6rem; display: grid; place-items: center; text-align: center; } .small .ghost i { font-size: 4.2rem; line-height: 1; }
+@media (prefers-reduced-motion: reduce) { :is(.recent, .seen) .new { animation: none; } }
